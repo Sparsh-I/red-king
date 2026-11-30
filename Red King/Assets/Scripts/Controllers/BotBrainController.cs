@@ -20,8 +20,11 @@ public struct MemoryEntry
     }
 }
 
+[RequireComponent(typeof(HandController))]
 public class BotBrainController : MonoBehaviour
 {
+    [SerializeField] private List<CardData> allCards;
+
     [Header("Memory")]
     [SerializeField] private List<MemoryEntry> memoryList; 
     [Tooltip("[Forget card, misremember card, forget position]")]
@@ -41,11 +44,14 @@ public class BotBrainController : MonoBehaviour
 
     private void Awake()
     {
+        allCards = new List<CardData>(Resources.LoadAll<CardData>("Cards"));
         hand = GetComponent<HandController>();
         memoryList = new List<MemoryEntry>();;    
     }
 
     private static int CardValue(CardData card) => card.rank;
+
+    private CardData FindCard(CardSuit suit, int rank) => allCards.Find(c => c.suit == suit && c.rank == rank);
 
     public IEnumerator PlayTurn()
     {
@@ -80,32 +86,61 @@ public class BotBrainController : MonoBehaviour
     public void AgeMemories()
     {
         var candidates = new HashSet<int>();
-        var target = -1;
+        var targetHandPosition = -1;
 
         foreach (var entry in memoryList)
             if (entry.turnsSinceSeen >= turnCountMemoryThreshold) candidates.Add(entry.position);
 
-        if (candidates.Count > 0) target = candidates.ElementAt(Random.Range(0, candidates.Count));
+        if (candidates.Count > 0) targetHandPosition = candidates.ElementAt(Random.Range(0, candidates.Count));
 
-        if (target == -1) return;
+        if (targetHandPosition == -1) return;
 
         // Random chance to completely forget a card
         if (Random.value < memoryStrength[0])
         {
-            memoryList.RemoveAll(entry => entry.position == target);
+            memoryList.RemoveAll(entry => entry.position == targetHandPosition);
             return;
         }
 
         // Random chance to misremember a card
         if (Random.value < memoryStrength[1])
         {
-            
+            int index = memoryList.FindIndex(e => e.position == targetHandPosition);
+            if (index == -1) return;
+
+            MemoryEntry entry = memoryList[index];
+            var suits = (CardSuit[])System.Enum.GetValues(typeof(CardSuit));
+
+            CardSuit newSuit = entry.card.suit;
+            int newRank = entry.card.rank;
+
+            switch (Random.Range(0, 6)) {
+                case 0: case 1: case 2:     // change suit
+                    newSuit = suits[Random.Range(0, suits.Length)];
+                    break;
+                case 3: case 4:             // change rank
+                    newRank = Random.Range(1, 14);
+                    break;
+                case 5:                     // change both
+                    newSuit = suits[Random.Range(0, suits.Length)];
+                    newRank = Random.Range(1, 14);
+                    break;
+            }
+
+            var wrongCard = FindCard(newSuit, newRank);
+            if (wrongCard)
+            {
+                entry.card = wrongCard;
+                memoryList[index] = entry;
+            }
+
+            return;
         }
 
         // Random chance to forget the position of a card
         if (Random.value < memoryStrength[2])
         {
-            
+            return;
         }
     }
 
