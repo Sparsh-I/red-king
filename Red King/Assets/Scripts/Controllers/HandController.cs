@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
 using Cards;
-using NUnit.Framework;
-using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -113,7 +111,10 @@ public class HandController : MonoBehaviour
 
             controller.cardData = newCard;
             child.name = newCard.name;
-            child.GetComponent<CardView>().Setup(newCard, DeckController.Instance.cardBack);
+
+            if (DeckController.Instance.debugMode) child.GetComponent<CardView>().Setup(newCard, newCard.cardSprite);
+            else  child.GetComponent<CardView>().Setup(newCard, DeckController.Instance.cardBack);
+
             return;
         }
     }

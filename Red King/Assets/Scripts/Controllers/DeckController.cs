@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
-using UnityEngine.XR;
 using Random = System.Random;
 
 namespace Cards
@@ -10,6 +8,8 @@ namespace Cards
     public class DeckController : MonoBehaviour
     {
         public static DeckController Instance { get; private set; }
+
+        public bool debugMode = false;
 
         [Header("Deck")]
         [SerializeField] private List<CardData> deck = new();
@@ -116,7 +116,8 @@ namespace Cards
 
                 controller.cardData = cards[i];
 
-                go.GetComponent<CardView>().Setup(cards[i], cardBack);
+                if (debugMode) go.GetComponent<CardView>().Setup(cards[i], cards[i].cardSprite);
+                else go.GetComponent<CardView>().Setup(cards[i], cardBack);
             }
         }
 
