@@ -808,8 +808,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fc8021f23d794ba38e78d7f85832a51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  memoryStrength: 0
   memoryList: []
+  memoryStrength:
+  - 0.1
+  - 0.25
+  - 0.25
+  keepThreshold: 4
+  riskSwapChance: 0.5
+  thinkTime: 1
 --- !u!114 &1234543274 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2894946940413410129, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}

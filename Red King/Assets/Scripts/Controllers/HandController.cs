@@ -41,7 +41,11 @@ public class HandController : MonoBehaviour
         drawnCard = null;
         HighlightHand(true);
 
-        if (isBot) StartCoroutine(BotTurn());
+        if (isBot)
+        {
+            var brain = GetComponent<BotBrainController>();
+            StartCoroutine(brain != null ? brain.PlayTurn() : BotTurn());   // old BotTurn as fallback
+        }
     }
 
     public void EndTurn()
@@ -79,14 +83,14 @@ public class HandController : MonoBehaviour
         FinishTurn();
     }
 
-    private void FinishTurn()
+    public void FinishTurn()
     {
         hasDrawnCard = false;
         drawnCard = null;
         TurnFinished?.Invoke(this);
     }
 
-    private IEnumerator BotTurn()
+    private IEnumerator BotTurn() // deprecated
     {
         yield return new WaitForSeconds(1f);
         DrawCard();
