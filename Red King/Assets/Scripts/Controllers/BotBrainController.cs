@@ -115,22 +115,22 @@ public class BotBrainController : MonoBehaviour
             int newRank = entry.card.rank;
 
             switch (Random.Range(0, 6)) {
-                case 0: case 1: case 2:     // change suit
+                case 0: case 1: case 2:                                 // change suit (3/6 chance)
                     newSuit = suits[Random.Range(0, suits.Length)];
                     break;
-                case 3: case 4:             // change rank
+                case 3: case 4:                                         // change rank (2/6 chance)
                     newRank = Random.Range(1, 14);
                     break;
-                case 5:                     // change both
+                case 5:                                                 // change both (1/6 chance)
                     newSuit = suits[Random.Range(0, suits.Length)];
                     newRank = Random.Range(1, 14);
                     break;
             }
 
-            var wrongCard = FindCard(newSuit, newRank);
-            if (wrongCard)
+            var misrememberedCard = FindCard(newSuit, newRank);
+            if (misrememberedCard)
             {
-                entry.card = wrongCard;
+                entry.card = misrememberedCard;
                 memoryList[index] = entry;
             }
 
@@ -140,6 +140,16 @@ public class BotBrainController : MonoBehaviour
         // Random chance to forget the position of a card
         if (Random.value < memoryStrength[2])
         {
+            var targetEntry = memoryList.Find(entry => entry.position == targetHandPosition);       // the entry we are moving
+
+            Debug.Log("Bot is forgetting the position of card: " + targetEntry.card.name);
+            int slot = Random.Range(0, hand.maxHandCapacity);
+            if (memoryList.Exists(entry => entry.position == slot))
+            {
+                var newEntry = new MemoryEntry(targetEntry.card, slot, targetEntry.turnsSinceSeen);
+                memoryList.RemoveAll(entry => entry.position == targetHandPosition);                // remove the old entry
+                memoryList.Add(newEntry);                                                           // add the new entry with the new" position
+            }
             return;
         }
     }
