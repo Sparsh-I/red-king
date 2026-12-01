@@ -48,6 +48,11 @@ public class HandController : MonoBehaviour
 
     public void EndTurn()
     {
+        if (!hasDrawnCard)
+        {
+            Debug.LogWarning("You can't end turn without drawing a card");
+            return;
+        }
         currentlyPlaying = false;
         HighlightHand(false);
         dcController.HideCard();
