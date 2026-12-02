@@ -63,7 +63,13 @@ public class HandController : MonoBehaviour
         currentlyPlaying = false;
         hasMadeFirstAction = false;
         HighlightHand(false);
-        dcController.HideCard();
+    }
+
+    public void FinishTurn()
+    {
+        hasDrawnCard = false;
+        drawnCard = null;
+        TurnFinished?.Invoke(this);
     }
 
     public void DrawCard()
@@ -81,11 +87,16 @@ public class HandController : MonoBehaviour
 
     public void SwapDrawnWith(CardData cardInHand)
     {
-        if (!currentlyPlaying || !hasDrawnCard) return;
+        if (!currentlyPlaying || !hasDrawnCard) {
+            Debug.LogWarning("Cannot swap drawn card with hand card: either not currently playing or no drawn card");
+            return;
+        };
 
         PlayedCardSpawner.Instance.SpawnCard(cardInHand);
         ReplaceCard(cardInHand, drawnCard);
-        FinishTurn();
+        Debug.Log("Replaced card");
+        dcController.HideCard();
+        if (isBot) FinishTurn();
     }
 
     public void DiscardDrawn()
@@ -93,14 +104,8 @@ public class HandController : MonoBehaviour
         if (!currentlyPlaying || !hasDrawnCard) return;
 
         PlayedCardSpawner.Instance.SpawnCard(drawnCard);
-        FinishTurn();
-    }
-
-    public void FinishTurn()
-    {
-        hasDrawnCard = false;
-        drawnCard = null;
-        TurnFinished?.Invoke(this);
+        dcController.HideCard();
+        if (isBot) FinishTurn();
     }
 
     private IEnumerator BotTurn() // deprecated
