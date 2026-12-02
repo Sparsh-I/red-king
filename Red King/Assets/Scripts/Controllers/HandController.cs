@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Cards;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -8,18 +9,23 @@ using UnityEngine.XR;
 public class HandController : MonoBehaviour
 {
     private DisplayCardController dcController;
-    private PlayedCardSpawner pcSpawner;
 
     [Header("Player State")]
     public bool currentlyPlaying = false;
     public bool hasDrawnCard = false;
+    public bool hasMadeFirstAction = false;
     public bool isBot = false;
     public int maxHandCapacity = 4;
 
-    [Header("Player Actions")]
-    [SerializeField] private bool canView = false;
-    [SerializeField] private bool canViewOpp = false;
-    [SerializeField] private bool canSwap = false;
+    [Header("First Turn")]
+    public bool hasPlayedFirstTurn = false;
+    public int firstTurnPeekCount = 0;
+    public float peekDuration = 5f;
+
+    // [Header("Player Actions")]
+    // [SerializeField] private bool canView = false;
+    // [SerializeField] private bool canViewOpp = false;
+    // [SerializeField] private bool canSwap = false;
 
     public CardData drawnCard { get; private set; }
     public event Action<HandController> TurnFinished;
@@ -27,7 +33,7 @@ public class HandController : MonoBehaviour
     private void Awake()
     {
         dcController = FindAnyObjectByType<DisplayCardController>();
-        pcSpawner = FindAnyObjectByType<PlayedCardSpawner>();
+        hasPlayedFirstTurn = false;
     }
 
     public void DealStartingHand() => DeckController.Instance.DealToHand(transform, maxHandCapacity);
@@ -35,6 +41,7 @@ public class HandController : MonoBehaviour
     public void BeginTurn()
     {
         currentlyPlaying = true;
+        hasMadeFirstAction = false;
         hasDrawnCard = false;
         drawnCard = null;
         HighlightHand(true);
@@ -48,12 +55,13 @@ public class HandController : MonoBehaviour
 
     public void EndTurn()
     {
-        if (!hasDrawnCard)
+        if (!hasMadeFirstAction)
         {
             Debug.LogWarning("You can't end turn without drawing a card");
             return;
         }
         currentlyPlaying = false;
+        hasMadeFirstAction = false;
         HighlightHand(false);
         dcController.HideCard();
     }
@@ -65,7 +73,9 @@ public class HandController : MonoBehaviour
         drawnCard = DeckController.Instance.DrawTop();
         if (drawnCard == null) return;
 
+        hasPlayedFirstTurn = true;
         hasDrawnCard = true;
+        hasMadeFirstAction = true;
         if (!isBot) dcController.DisplayCard(drawnCard);
     }
 
@@ -73,7 +83,7 @@ public class HandController : MonoBehaviour
     {
         if (!currentlyPlaying || !hasDrawnCard) return;
 
-        pcSpawner.SpawnCard(cardInHand);
+        PlayedCardSpawner.Instance.SpawnCard(cardInHand);
         ReplaceCard(cardInHand, drawnCard);
         FinishTurn();
     }
@@ -82,7 +92,7 @@ public class HandController : MonoBehaviour
     {
         if (!currentlyPlaying || !hasDrawnCard) return;
 
-        pcSpawner.SpawnCard(drawnCard);
+        PlayedCardSpawner.Instance.SpawnCard(drawnCard);
         FinishTurn();
     }
 

@@ -19,6 +19,7 @@ namespace Cards
         public bool canDraw = true;
         public CardData drawnCard = null;
         public event Action DeckClicked;
+        public CardData topCard = null;
 
 
         [Header("Hands")]

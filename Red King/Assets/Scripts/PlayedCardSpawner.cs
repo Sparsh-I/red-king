@@ -3,19 +3,29 @@ using UnityEngine;
 
 public class PlayedCardSpawner : MonoBehaviour
 {
+    public static PlayedCardSpawner Instance { get; private set; }
+
     [SerializeField] private int maxTilt;
     private int playedCardCount;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;  
+    }    
+
     void Start()
     {
         playedCardCount = 0;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void SpawnCard(CardData card)
@@ -34,5 +44,6 @@ public class PlayedCardSpawner : MonoBehaviour
 
         int randomNum = Random.Range(maxTilt * -1, maxTilt);
         playedCard.transform.rotation = Quaternion.Euler(0f, 0f, randomNum);
+        DeckController.Instance.topCard = card;
     }
 }
