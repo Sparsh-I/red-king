@@ -34,6 +34,10 @@ namespace Cards
                 else handController.hasPlayedFirstTurn = true;
             }
 
+            // Swap functionality with drawn card
+            if (handController.hasDrawnCard) handController.SwapDrawnWith(cardData);
+            else Debug.Log("Draw a card first");
+
             // Play onto deck functionality
             if (!DeckController.Instance.topCard) return;
             if (DeckController.Instance.topCard.rank == cardData.rank)
@@ -46,11 +50,6 @@ namespace Cards
             {
                 StartCoroutine(FailedPlayCard(cardData));
             }
-
-
-            // Swap functionality with drawn card
-            if (handController.hasDrawnCard) handController.SwapDrawnWith(cardData);
-            else Debug.Log("Draw a card first");
         }
 
         private IEnumerator PeekAtCard(CardData card)
