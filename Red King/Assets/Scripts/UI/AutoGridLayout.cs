@@ -11,7 +11,7 @@ public class AutoGridLayout : MonoBehaviour
 
     public void ArrangeChildren()
     {
-        if (transform.childCount == 0) return;
+        if (transform.childCount == 0 || transform.childCount != handSize) return;
 
         for (int i = 0; i < handSize; i++)
         {

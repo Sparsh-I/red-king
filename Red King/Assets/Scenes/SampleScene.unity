@@ -529,8 +529,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   deck: {fileID: 1569298351}
-  playerHand: {fileID: 1234543274}
-  botHand: {fileID: 937599935}
+  playerHand: {fileID: 1974569537}
+  botHand: {fileID: 1555323823}
   turnDelay: 1
 --- !u!4 &391167430
 Transform:
@@ -692,6 +692,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1001 &511584502
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1356350520583634610, guid: 29200e268e1994b3b908519afef716fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356350520583634610, guid: 29200e268e1994b3b908519afef716fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356350520583634610, guid: 29200e268e1994b3b908519afef716fb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7608094054991594252, guid: 29200e268e1994b3b908519afef716fb, type: 3}
+      propertyPath: m_Name
+      value: Bot Hand Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 29200e268e1994b3b908519afef716fb, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -995,8 +1024,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35b17f073207043a2a67ace47c7e322f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerHand: {fileID: 1234543274}
-  displayCard: {fileID: 0}
+  playerHand: {fileID: 1974569537}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1105,11 +1133,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &646337283 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-  m_PrefabInstance: {fileID: 5076993291734300955}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &856854697
 GameObject:
   m_ObjectHideFlags: 0
@@ -1218,17 +1241,6 @@ MonoBehaviour:
   maxScale: 2.7
   growthRate: 100
   isDisplaying: 0
---- !u!114 &937599935 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8507002146245995551, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-  m_PrefabInstance: {fileID: 6283208710995675731}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c7568ba1c8ed48a98776d13d6ce375d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HandController
 --- !u!1 &1131027044
 GameObject:
   m_ObjectHideFlags: 0
@@ -1366,31 +1378,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1131027044}
   m_CullTransparentMesh: 1
---- !u!114 &1234543274 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2894946940413410129, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-  m_PrefabInstance: {fileID: 5076993291734300955}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 646337283}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c7568ba1c8ed48a98776d13d6ce375d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HandController
---- !u!114 &1234543277
-MonoBehaviour:
+--- !u!1001 &1261304252
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 646337283}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4111c368770d84673a3093a1d5b141c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  handSize: 4
-  cardSpacing: 1.2
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2749314800831604970, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+      propertyPath: m_Name
+      value: Player Hand Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6728482957659346260, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6728482957659346260, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6728482957659346260, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
 --- !u!1 &1380523865
 GameObject:
   m_ObjectHideFlags: 0
@@ -1524,6 +1540,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1380523865}
   m_CullTransparentMesh: 1
+--- !u!114 &1555323823 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3486015103456650101, guid: 29200e268e1994b3b908519afef716fb, type: 3}
+  m_PrefabInstance: {fileID: 511584502}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c7568ba1c8ed48a98776d13d6ce375d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandController
 --- !u!114 &1569298351 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6855002371620024173, guid: 595a9b1a3803a402284fdb686d60a6bd, type: 3}
@@ -1809,6 +1836,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1799882259}
   m_CullTransparentMesh: 1
+--- !u!114 &1974569537 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9210483841564510355, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+  m_PrefabInstance: {fileID: 1261304252}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c7568ba1c8ed48a98776d13d6ce375d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandController
 --- !u!1 &2035251681
 GameObject:
   m_ObjectHideFlags: 0
@@ -2029,7 +2067,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1234543274}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: HandController, Assembly-CSharp
         m_MethodName: EndTurn
         m_Mode: 1
@@ -2041,7 +2079,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1234543274}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: HandController, Assembly-CSharp
         m_MethodName: FinishTurn
         m_Mode: 1
@@ -2091,123 +2129,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2046231510}
   m_CullTransparentMesh: 1
---- !u!1001 &5076993291734300955
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      propertyPath: m_Name
-      value: Player Hand
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1234543277}
-  m_SourcePrefab: {fileID: 100100000, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
---- !u!1001 &6283208710995675731
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1377154060967970808, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_Name
-      value: Bot Hand
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2919741438813461775, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
 --- !u!1001 &8817927584161099403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2219,10 +2140,6 @@ PrefabInstance:
     - target: {fileID: 3283904203835713853, guid: 595a9b1a3803a402284fdb686d60a6bd, type: 3}
       propertyPath: m_Name
       value: Deck
-      objectReference: {fileID: 0}
-    - target: {fileID: 6855002371620024173, guid: 595a9b1a3803a402284fdb686d60a6bd, type: 3}
-      propertyPath: debugMode
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8953192195766122472, guid: 595a9b1a3803a402284fdb686d60a6bd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2277,9 +2194,9 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 175730626}
   - {fileID: 8817927584161099403}
-  - {fileID: 6283208710995675731}
+  - {fileID: 511584502}
   - {fileID: 539584637}
-  - {fileID: 5076993291734300955}
+  - {fileID: 1261304252}
   - {fileID: 856854699}
   - {fileID: 391167430}
   - {fileID: 193291721}

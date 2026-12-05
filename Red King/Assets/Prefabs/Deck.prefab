@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07099dd8d4094ee68f69b21d0586fb5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cards.DeckController
+  debugMode: 0
   deck:
   - {fileID: 11400000, guid: c977fcb863ed048a6b844a1cbb49b0aa, type: 2}
   - {fileID: 11400000, guid: b62bb0a7af65049d8bb2c6bf34f2fd49, type: 2}
@@ -165,12 +166,11 @@ MonoBehaviour:
   isShuffled: 1
   canDraw: 1
   drawnCard: {fileID: 0}
+  topCard: {fileID: 0}
   cardPrefab: {fileID: 5168480930224678564, guid: d36b73f8aa7c140039be01a2903c5d26, type: 3}
-  playerHand: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
-  botHand: {fileID: 1377154060967970808, guid: 785b427db03c446bf93db1a025dd5b39, type: 3}
+  playerHand: {fileID: 2749314800831604970, guid: 09ba15368a5124c28b503297970c80d6, type: 3}
+  botHand: {fileID: 7608094054991594252, guid: 29200e268e1994b3b908519afef716fb, type: 3}
   cardBack: {fileID: 21300000, guid: 78246931c1aa54e3d9f457442a74dcbc, type: 3}
-  handSize: 4
-  cardSpacing: 1.2
 --- !u!61 &8186483235594066372
 BoxCollider2D:
   m_ObjectHideFlags: 0

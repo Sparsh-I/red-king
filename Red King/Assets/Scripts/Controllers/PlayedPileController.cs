@@ -3,10 +3,16 @@ using Cards;
 using NUnit.Framework.Constraints;
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class PlayedPileController : MonoBehaviour
 {
     [SerializeField] private HandController playerHand;
-    [SerializeField] private SpriteRenderer displayCard;
+    private SpriteRenderer displayCard;
+
+    private void Awake()
+    {
+        displayCard = FindAnyObjectByType<SpriteRenderer>();
+    }
 
     void OnMouseDown()
     {

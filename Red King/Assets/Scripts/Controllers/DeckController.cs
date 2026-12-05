@@ -69,8 +69,6 @@ namespace Cards
                 var j = seededRandom.Next(i + 1);
                 (deck[i], deck[j]) = (deck[j], deck[i]);
             }
-
-            Debug.Log("Deck has been shuffled and populated.");
         }
 
         private List<CardData> DealHand(int count)
@@ -96,7 +94,6 @@ namespace Cards
         public void DealToHand(Transform handParent, int count)
         {
             var cards = DealHand(count);
-            Debug.Log(cards.Count);
 
             for (var i = 0; i < cards.Count; i++)
             {

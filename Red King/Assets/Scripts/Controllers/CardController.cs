@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR;
 
 namespace Cards
 {
@@ -29,7 +27,6 @@ namespace Cards
             {
                 if (handController.firstTurnPeekCount < 2)
                 {
-                    Debug.Log($"Peeking at card: {cardData.name}");
                     handController.firstTurnPeekCount++;
                     StartCoroutine(PeekAtCard(cardData));
                 }
@@ -77,10 +74,11 @@ namespace Cards
 
             var handTransform = handController.GetComponent<Transform>();
             DeckController.Instance.DealToHand(handTransform, 1);
-    
 
-            handController.FinishTurn();
-            handController.EndTurn();
+            if (handController.hasDrawnCard) {
+                handController.FinishTurn();
+                handController.EndTurn();
+            }
         }
     }
 }

@@ -88,14 +88,11 @@ public class HandController : MonoBehaviour
 
     public void SwapDrawnWith(CardData cardInHand)
     {
-        if (!currentlyPlaying || !hasDrawnCard || !drawnCard) {
-            Debug.LogWarning("Cannot swap drawn card with hand card: either not currently playing or no drawn card");
-            return;
-        };
+        if (!currentlyPlaying || !hasDrawnCard || !drawnCard) return;
 
         PlayedCardSpawner.Instance.SpawnCard(cardInHand);
         ReplaceCard(cardInHand, drawnCard);
-        Debug.Log("Replaced card");
+
         dcController.HideCard();
         if (isBot) FinishTurn();
         drawnCard = null;
