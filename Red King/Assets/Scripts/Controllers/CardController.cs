@@ -43,8 +43,8 @@ namespace Cards
             else Debug.Log("Draw a card first");
 
             // Play onto deck functionality
-            if (!DeckController.Instance.topCard) return;
-            if (DeckController.Instance.topCard.rank == cardData.rank)
+            if (!PlayedPileController.Instance.topCard) return;
+            if (PlayedPileController.Instance.topCard.rank == cardData.rank)
             {
                 PlayedCardSpawner.Instance.SpawnCard(cardData);
                 Destroy(gameObject);

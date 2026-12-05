@@ -19,7 +19,6 @@ namespace Cards
         public bool canDraw = true;
         public CardData drawnCard = null;
         public event Action DeckClicked;
-        public CardData topCard = null;
 
 
         [Header("Hands")]
@@ -28,7 +27,6 @@ namespace Cards
         [SerializeField] private GameObject botHand;
         public Sprite cardBack;
 
-        private DisplayCardController dcController;
 
         private void Awake()
         {
@@ -43,11 +41,6 @@ namespace Cards
         private void OnDestroy()
         {
           if (Instance == this) Instance = null;  
-        }
-
-        private void Start()
-        {
-            dcController = FindAnyObjectByType<DisplayCardController>();
         }
 
         public CardData DrawTop()

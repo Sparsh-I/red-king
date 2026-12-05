@@ -8,8 +8,7 @@ using UnityEngine.XR;
 [RequireComponent(typeof(Transform))]
 public class HandController : MonoBehaviour
 {
-    private DisplayCardController dcController;
-    private static AutoGridLayout agLayout;
+        private static AutoGridLayout agLayout;
 
     [Header("Player State")]
     public bool currentlyPlaying = false;
@@ -27,12 +26,11 @@ public class HandController : MonoBehaviour
     // [SerializeField] private bool canViewOpp = false;
     // [SerializeField] private bool canSwap = false;
 
-    public CardData drawnCard { get; private set; }
+    public CardData drawnCard;
     public event Action<HandController> TurnFinished;
 
     private void Awake()
     {
-        dcController = FindAnyObjectByType<DisplayCardController>();
         agLayout = FindAnyObjectByType<AutoGridLayout>();
         hasPlayedFirstTurn = false;
     }
@@ -68,6 +66,11 @@ public class HandController : MonoBehaviour
 
     public void FinishTurn()
     {
+        if (!hasMadeFirstAction)
+        {
+            Debug.LogWarning("You can't finish turn without drawing a card");
+            return;
+        }
         hasDrawnCard = false;
         drawnCard = null;
         TurnFinished?.Invoke(this);
@@ -83,7 +86,7 @@ public class HandController : MonoBehaviour
         hasPlayedFirstTurn = true;
         hasDrawnCard = true;
         hasMadeFirstAction = true;
-        if (!isBot) dcController.DisplayCard(drawnCard);
+        if (!isBot) DisplayCardController.Instance.DisplayCard(drawnCard);
     }
 
     public void SwapDrawnWith(CardData cardInHand)
@@ -93,17 +96,18 @@ public class HandController : MonoBehaviour
         PlayedCardSpawner.Instance.SpawnCard(cardInHand);
         ReplaceCard(cardInHand, drawnCard);
 
-        dcController.HideCard();
+        DisplayCardController.Instance.HideCard();
         if (isBot) FinishTurn();
         drawnCard = null;
     }
 
     public void DiscardDrawn()
     {
-        if (!currentlyPlaying || !hasDrawnCard) return;
+        if (!currentlyPlaying || !drawnCard) return;
 
         PlayedCardSpawner.Instance.SpawnCard(drawnCard);
-        dcController.HideCard();
+        DisplayCardController.Instance.HideCard();
+        drawnCard = null;
         if (isBot) FinishTurn();
     }
 

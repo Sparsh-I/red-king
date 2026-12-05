@@ -4,10 +4,27 @@ using UnityEngine;
 [RequireComponent(typeof(Renderer), typeof(SpriteRenderer))]
 public class DisplayCardController : MonoBehaviour
 {
+    public static DisplayCardController Instance { get; private set; }
+
     private SpriteRenderer sr;
     [SerializeField] private float maxScale;
     [SerializeField] private float growthRate = 0.1f;
     public bool isDisplaying = false;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;  
+    }
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

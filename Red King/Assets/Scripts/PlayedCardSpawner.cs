@@ -42,8 +42,13 @@ public class PlayedCardSpawner : MonoBehaviour
         sr.sprite = card.cardSprite;
         sr.sortingOrder = playedCardCount;
 
+
+        playedCard.AddComponent<CardController>();
+        var cc = playedCard.GetComponent<CardController>();
+        cc.cardData = card;
+
         int randomNum = Random.Range(maxTilt * -1, maxTilt);
         playedCard.transform.rotation = Quaternion.Euler(0f, 0f, randomNum);
-        DeckController.Instance.topCard = card;
+        PlayedPileController.Instance.topCard = card;
     }
 }
