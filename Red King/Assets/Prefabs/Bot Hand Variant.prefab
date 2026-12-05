@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1750838827596896292
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 765193295781586582, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      propertyPath: m_Name
+      value: Bot Hand Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6398373154750253902}
+  m_SourcePrefab: {fileID: 100100000, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+--- !u!1 &7608094054991594252 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8203688908456123176, guid: 5fbd55d2a9d254fba92f4a0f05e06cd6, type: 3}
+  m_PrefabInstance: {fileID: 1750838827596896292}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6398373154750253902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7608094054991594252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fc8021f23d794ba38e78d7f85832a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  allCards: []
+  memoryList: []
+  memoryStrength:
+  - 0.1
+  - 0.25
+  - 0.25
+  turnCountMemoryThreshold: 4
+  keepThreshold: 4
+  riskSwapChance: 0.4
+  thinkTime: 1
