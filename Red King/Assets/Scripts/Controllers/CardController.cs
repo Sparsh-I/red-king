@@ -34,11 +34,9 @@ namespace Cards
             }
 
             // Swap functionality with drawn card
-            if (handController.hasDrawnCard) {
-                if (handController.drawnCard) {
-                    handController.SwapDrawnWith(cardData);
-                    return;
-                }
+            if (handController.drawnCard) {
+                handController.SwapDrawnWith(cardData);
+                return;
             }
             else Debug.Log("Draw a card first");
 

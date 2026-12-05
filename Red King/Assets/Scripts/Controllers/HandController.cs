@@ -60,7 +60,6 @@ public class HandController : MonoBehaviour
             return;
         }
         currentlyPlaying = false;
-        hasMadeFirstAction = false;
         HighlightHand(false);
     }
 
@@ -91,7 +90,10 @@ public class HandController : MonoBehaviour
 
     public void SwapDrawnWith(CardData cardInHand)
     {
-        if (!currentlyPlaying || !hasDrawnCard || !drawnCard) return;
+        if (!currentlyPlaying || !drawnCard) return;
+
+        hasDrawnCard = true;
+        hasMadeFirstAction = true;
 
         PlayedCardSpawner.Instance.SpawnCard(cardInHand);
         ReplaceCard(cardInHand, drawnCard);
