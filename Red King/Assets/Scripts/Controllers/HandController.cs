@@ -9,13 +9,13 @@ using UnityEngine.XR;
 public class HandController : MonoBehaviour
 {
     private DisplayCardController dcController;
+    private static AutoGridLayout agLayout;
 
     [Header("Player State")]
     public bool currentlyPlaying = false;
     public bool hasDrawnCard = false;
     public bool hasMadeFirstAction = false;
     public bool isBot = false;
-    public int maxHandCapacity = 4;
 
     [Header("First Turn")]
     public bool hasPlayedFirstTurn = false;
@@ -33,10 +33,11 @@ public class HandController : MonoBehaviour
     private void Awake()
     {
         dcController = FindAnyObjectByType<DisplayCardController>();
+        agLayout = FindAnyObjectByType<AutoGridLayout>();
         hasPlayedFirstTurn = false;
     }
 
-    public void DealStartingHand() => DeckController.Instance.DealToHand(transform, maxHandCapacity);
+    public void DealStartingHand() => DeckController.Instance.DealToHand(transform, agLayout.handSize);
 
     public void BeginTurn()
     {
@@ -87,7 +88,7 @@ public class HandController : MonoBehaviour
 
     public void SwapDrawnWith(CardData cardInHand)
     {
-        if (!currentlyPlaying || !hasDrawnCard) {
+        if (!currentlyPlaying || !hasDrawnCard || !drawnCard) {
             Debug.LogWarning("Cannot swap drawn card with hand card: either not currently playing or no drawn card");
             return;
         };
@@ -97,6 +98,7 @@ public class HandController : MonoBehaviour
         Debug.Log("Replaced card");
         dcController.HideCard();
         if (isBot) FinishTurn();
+        drawnCard = null;
     }
 
     public void DiscardDrawn()

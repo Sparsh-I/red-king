@@ -41,11 +41,13 @@ public class BotBrainController : MonoBehaviour
     [SerializeField] private float thinkTime = 1f;
 
     private HandController hand;
+    private AutoGridLayout agLayout;
 
     private void Awake()
     {
         allCards = new List<CardData>(Resources.LoadAll<CardData>("Cards"));
         hand = GetComponent<HandController>();
+        agLayout = GetComponent<AutoGridLayout>();
         memoryList = new List<MemoryEntry>();;    
     }
 
@@ -143,7 +145,7 @@ public class BotBrainController : MonoBehaviour
             var targetEntry = memoryList.Find(entry => entry.position == targetHandPosition);       // the entry we are moving
 
             Debug.Log("Bot is forgetting the position of card: " + targetEntry.card.name);
-            int slot = Random.Range(0, hand.maxHandCapacity);
+            int slot = Random.Range(0, agLayout.handSize);
             if (memoryList.Exists(entry => entry.position == slot))
             {
                 var newEntry = new MemoryEntry(targetEntry.card, slot, targetEntry.turnsSinceSeen);

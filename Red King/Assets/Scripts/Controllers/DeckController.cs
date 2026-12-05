@@ -27,8 +27,6 @@ namespace Cards
         [SerializeField] private GameObject playerHand;
         [SerializeField] private GameObject botHand;
         public Sprite cardBack;
-        [SerializeField] private int handSize = 4;
-        public float cardSpacing = 1.2f;
 
         private DisplayCardController dcController;
 
@@ -104,9 +102,6 @@ namespace Cards
             {
                 var go = Instantiate(cardPrefab, handParent);
                 go.name = cards[i].name;
-
-                var x = (i - (cards.Count - 1) / 2f) * cardSpacing;
-                go.transform.localPosition = new Vector3(x, 0f, 0f);
 
                 var controller = go.GetComponent<CardController>();
                 if (!controller)

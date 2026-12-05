@@ -10,11 +10,13 @@ namespace Cards
     {
         public CardData cardData;
         private HandController handController;
+        private AutoGridLayout agLayout;
         private SpriteRenderer sr;
 
         private void Awake()
         {
             handController = GetComponentInParent<HandController>();
+            agLayout = GetComponentInParent<AutoGridLayout>();
             sr = GetComponent<SpriteRenderer>();
         }
 
@@ -35,7 +37,12 @@ namespace Cards
             }
 
             // Swap functionality with drawn card
-            if (handController.hasDrawnCard) handController.SwapDrawnWith(cardData);
+            if (handController.hasDrawnCard) {
+                if (handController.drawnCard) {
+                    handController.SwapDrawnWith(cardData);
+                    return;
+                }
+            }
             else Debug.Log("Draw a card first");
 
             // Play onto deck functionality
@@ -44,7 +51,7 @@ namespace Cards
             {
                 PlayedCardSpawner.Instance.SpawnCard(cardData);
                 Destroy(gameObject);
-                handController.maxHandCapacity--;
+                agLayout.handSize--;
             } 
             else
             {
@@ -64,6 +71,16 @@ namespace Cards
             // need to figure how to animate this properly, for now just log and wait
             Debug.Log($"Failed to play card: {card.name}");
             yield return new WaitForSeconds(1f);
+
+            Debug.Log($"Adding card to hand: {card.name}");
+            agLayout.handSize++;
+
+            var handTransform = handController.GetComponent<Transform>();
+            DeckController.Instance.DealToHand(handTransform, 1);
+    
+
+            handController.FinishTurn();
+            handController.EndTurn();
         }
     }
 }
