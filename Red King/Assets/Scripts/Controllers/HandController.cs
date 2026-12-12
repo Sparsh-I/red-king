@@ -15,6 +15,7 @@ public class HandController : MonoBehaviour
     public bool hasDrawnCard = false;
     public bool hasMadeFirstAction = false;
     public bool isBot = false;
+    public bool readyToReveal = true;
 
     [Header("First Turn")]
     public bool hasPlayedFirstTurn = false;
@@ -33,6 +34,7 @@ public class HandController : MonoBehaviour
     {
         agLayout = FindAnyObjectByType<AutoGridLayout>();
         hasPlayedFirstTurn = false;
+        readyToReveal = false;
     }
 
     public void DealStartingHand() => DeckController.Instance.DealToHand(transform, agLayout.handSize);
@@ -73,6 +75,14 @@ public class HandController : MonoBehaviour
         hasDrawnCard = false;
         drawnCard = null;
         TurnFinished?.Invoke(this);
+    }
+
+    public void RevealHand()
+    {
+        EndTurn();
+        FinishTurn();
+        readyToReveal = true;
+        // TODO
     }
 
     public void DrawCard()
