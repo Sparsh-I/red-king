@@ -79,9 +79,9 @@ public class HandController : MonoBehaviour
 
     public void RevealHand()
     {
+        readyToReveal = true;
         EndTurn();
         FinishTurn();
-        readyToReveal = true;
         // TODO
     }
 
