@@ -8,7 +8,8 @@ using UnityEngine.XR;
 [RequireComponent(typeof(Transform))]
 public class HandController : MonoBehaviour
 {
-        private static AutoGridLayout agLayout;
+    private static AutoGridLayout agLayout;    
+    private GameController gc;
 
     [Header("Player State")]
     public bool currentlyPlaying = false;
@@ -33,6 +34,7 @@ public class HandController : MonoBehaviour
     private void Awake()
     {
         agLayout = FindAnyObjectByType<AutoGridLayout>();
+        gc = FindAnyObjectByType<GameController>();
         hasPlayedFirstTurn = false;
         readyToReveal = false;
     }
@@ -41,6 +43,8 @@ public class HandController : MonoBehaviour
 
     public void BeginTurn()
     {
+        if (readyToReveal) RevealHand();
+
         currentlyPlaying = true;
         hasMadeFirstAction = false;
         hasDrawnCard = false;
@@ -77,12 +81,21 @@ public class HandController : MonoBehaviour
         TurnFinished?.Invoke(this);
     }
 
-    public void RevealHand()
+    public void ReadyToRevealHand()
     {
         readyToReveal = true;
+        gc.isLastTurn = readyToReveal;
         EndTurn();
         FinishTurn();
-        // TODO
+    }
+
+    public void RevealHand()
+    {
+        foreach (Transform child in transform)
+        {
+            var card = child.GetComponent<CardController>();
+            card.RevealCard();
+        }
     }
 
     public void DrawCard()
@@ -109,6 +122,9 @@ public class HandController : MonoBehaviour
         ReplaceCard(cardInHand, drawnCard);
 
         DisplayCardController.Instance.HideCard();
+
+        if (gc.isLastTurn) RevealHand();
+
         if (isBot) FinishTurn();
         drawnCard = null;
     }
@@ -120,6 +136,7 @@ public class HandController : MonoBehaviour
         PlayedCardSpawner.Instance.SpawnCard(drawnCard);
         DisplayCardController.Instance.HideCard();
         drawnCard = null;
+
         if (isBot) FinishTurn();
     }
 

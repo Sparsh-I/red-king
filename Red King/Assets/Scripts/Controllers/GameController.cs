@@ -1,6 +1,8 @@
 using Cards;
 using UnityEngine;
 using System.Collections;
+using NUnit.Framework;
+using UnityEngine.AI;
 
 public class GameController : MonoBehaviour
 {
@@ -9,6 +11,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private float turnDelay = 1f;
 
     private HandController currentHand;
+    public bool isLastTurn;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private IEnumerator Start()
@@ -40,6 +43,7 @@ public class GameController : MonoBehaviour
     {
         currentHand = hand;
         hand.BeginTurn();
+        if (!hand.isBot && hand.readyToReveal) isLastTurn = true;
         Debug.Log(hand.isBot ? "Bot's turn" : "Player's turn");
     }
 

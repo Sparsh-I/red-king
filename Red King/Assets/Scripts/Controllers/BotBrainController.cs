@@ -82,7 +82,7 @@ public class BotBrainController : MonoBehaviour
             Remember(drawn, slot);
             hand.SwapDrawnWith(target);
         } 
-        else hand.DiscardDrawn();
+        else hand.DiscardDrawn(); 
     }
 
     public void AgeMemories()

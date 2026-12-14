@@ -28,7 +28,7 @@ namespace Cards
                 if (handController.firstTurnPeekCount < 2)
                 {
                     handController.firstTurnPeekCount++;
-                    StartCoroutine(PeekAtCard(cardData));
+                    StartCoroutine(PeekAtCard());
                 }
                 else handController.hasPlayedFirstTurn = true;
             }
@@ -54,11 +54,16 @@ namespace Cards
             }
         }
 
-        private IEnumerator PeekAtCard(CardData card)
+        private IEnumerator PeekAtCard()
         {
-            sr.sprite = card.cardSprite;
+            RevealCard();
             yield return new WaitForSeconds(handController.peekDuration);
             sr.sprite = DeckController.Instance.cardBack;
+        }
+
+        public void RevealCard()
+        {
+            sr.sprite = cardData.cardSprite;
         }
 
         private IEnumerator FailedPlayCard(CardData card)
