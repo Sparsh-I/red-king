@@ -97,6 +97,47 @@ public class BotBrainController : MonoBehaviour
 
         if (targetHandPosition == -1) return;
 
+        RiskForgetting(targetHandPosition);
+    }
+
+    public int ChooseSlotToReplace(CardData drawn)
+    {
+        var cards = GetHandCards();
+        if (cards.Count == 0) return -1;
+
+        var drawnValue = CardValue(drawn);
+
+        var worstSlot = -1;
+        var worstValue = int.MinValue;
+        var knownSlots = new HashSet<int>();
+
+        foreach (var entry in memoryList) 
+        {
+            knownSlots.Add(entry.position);
+            if (entry.card.rank > worstValue) 
+            {
+                worstValue = entry.card.rank;
+                worstSlot = entry.position;
+            }
+        }
+
+        if (drawnValue >= worstValue)
+            for (int i = 0; i < cards.Count; i++)
+                if (!knownSlots.Contains(i) && Random.value < riskSwapChance) return i;
+
+        return worstSlot;
+    }
+
+    public void Remember(CardData card, int position)
+    {
+        for (int i = memoryList.Count - 1; i >= 0; i--)
+            if (memoryList[i].position == position) memoryList.RemoveAt(i);
+
+        memoryList.Add(new MemoryEntry(card, position));
+    }
+
+    public void RiskForgetting(int targetHandPosition)
+    {
         // Random chance to completely forget a card
         if (Random.value < memoryStrength[0])
         {
@@ -154,47 +195,6 @@ public class BotBrainController : MonoBehaviour
             }
             return;
         }
-    }
-
-    public int ChooseSlotToReplace(CardData drawn)
-    {
-        var cards = GetHandCards();
-        if (cards.Count == 0) return -1;
-
-        var drawnValue = CardValue(drawn);
-
-        var worstSlot = -1;
-        var worstValue = int.MinValue;
-        var knownSlots = new HashSet<int>();
-
-        foreach (var entry in memoryList) 
-        {
-            knownSlots.Add(entry.position);
-            if (entry.card.rank > worstValue) 
-            {
-                worstValue = entry.card.rank;
-                worstSlot = entry.position;
-            }
-        }
-
-        if (drawnValue >= worstValue)
-            for (int i = 0; i < cards.Count; i++)
-                if (!knownSlots.Contains(i) && Random.value < riskSwapChance) return i;
-
-        return worstSlot;
-    }
-
-    public void Remember(CardData card, int position)
-    {
-        for (int i = memoryList.Count - 1; i >= 0; i--)
-            if (memoryList[i].position == position) memoryList.RemoveAt(i);
-
-        memoryList.Add(new MemoryEntry(card, position));
-    }
-
-    public void RiskForgetting()
-    {
-        
     }
 
     public List<CardController> GetHandCards()
